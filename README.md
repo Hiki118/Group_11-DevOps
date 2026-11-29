@@ -192,15 +192,15 @@ All 32 report implementations are merged into `develop`, and all 32 report secti
 
 | Matric | Code Review 1 | Code Review 2 |
 |---|---:|---:|
-| 40841053 | 17% | Pending agreement |
-| 40841054 | 17% | Pending agreement |
-| 40841060 | 17% | Pending agreement |
-| 40841062 | 17% | Pending agreement |
-| 40841068 | 15% | Pending agreement |
-| 40840490 | 17% | Pending agreement |
-| **Total** | **100%** | **Pending agreement** |
+| 40841053 | 17% | 16.67% |
+| 40841054 | 17% | 16.66% |
+| 40841060 | 17% | 16.66% |
+| 40841062 | 17% | 16.67% |
+| 40841068 | 15% | 16.67% |
+| 40840490 | 17% | 16.67% |
+| **Total** | **100%** | **100%** |
 
-Code Review 1 percentages are retained. Code Review 2 percentages must be agreed by the team and total 100% before final submission.
+Code Review 1 percentages are retained from the first review. Code Review 2 percentages were agreed by all six team members and total 100%.
 
 ## 9. Automated Test Coverage (JaCoCo)
 
