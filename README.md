@@ -45,7 +45,7 @@ documentation PRs
 
 **Final release:** [Group 11 — Final Release
 (v2.0.0)](https://github.com/kaungmyatlwin18/Group_11-DevOps/releases/tag/v2.0.0)
-— published on 1 December 2026. The annotated `v2.0.0` tag points to
+— published on 2 December 2026 (Myanmar time; 1 December 2026 UTC). The annotated `v2.0.0` tag points to
 master commit
 [c9e1066](https://github.com/kaungmyatlwin18/Group_11-DevOps/commit/c9e10660ca6e77a227e31ea18b88233c7371509b).
 
@@ -661,7 +661,7 @@ Collaboration Evidence](docs/team-evidence/README.md).
 
 [Group 11 — Final Release
 (v2.0.0)](https://github.com/kaungmyatlwin18/Group_11-DevOps/releases/tag/v2.0.0)
-was Published on 2 December 2026 (Myanmar time; 1 December 2026 UTC). The annotated `v2.0.0` tag points to
+was published on 2 December 2026 (Myanmar time; 1 December 2026 UTC). The annotated `v2.0.0` tag points to
 master commit
 [c9e1066](https://github.com/kaungmyatlwin18/Group_11-DevOps/commit/c9e10660ca6e77a227e31ea18b88233c7371509b).
 [PR \#107](https://github.com/kaungmyatlwin18/Group_11-DevOps/pull/107)
