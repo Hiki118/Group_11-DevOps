@@ -17,7 +17,9 @@ The coverage workflow badges show workflow status, not the measured coverage per
 **Module:** SET09803 DevOps
 **Project:** Population Reporting System
 **Code Review:** 2
-**Evidence snapshot:** 28 November 2026 (`develop`, `31d6c65`) — combined application after PRs #98, #99 and #101.
+**Documentation snapshot:** 30 November 2026 (`develop`, `8b6ed7f`) — includes documentation PRs [#102](https://github.com/kaungmyatlwin18/Group_11-DevOps/pull/102) and [#104](https://github.com/kaungmyatlwin18/Group_11-DevOps/pull/104).
+
+**Application verification baseline:** 28 November 2026 (`develop`, `31d6c65`) — combined application after PRs #98, #99 and #101. The test, execution and coverage figures below refer to this application baseline.
 
 ## 1. Team Members
 
@@ -53,6 +55,100 @@ The coverage workflow badges show workflow status, not the measured coverage per
 The console-based Population Reporting System generates reports using the MySQL World database. Reports cover countries, cities, capitals, population distribution, selected population totals and language statistics. Configurable location and Top N parameters support the relevant reports.
 
 The existing overview diagram and [Sprint 1 detailed use cases](docs/use-case-diagram.md) are retained. The detailed use cases cover the six original country reports; their extension to the remaining features is subject to the team's documentation review.
+
+### 3.1 How to Run the Application
+
+The full Population Reporting System starts from `src/main/java/com/napier/sem/App.java`. This class connects to the MySQL World database and calls `AutoDisplay.displayAllReports(connection)`. `AutoDisplay.java` runs the available country, city, capital-city, population and language reports.
+
+**For the complete reporting system, run `App.java`, not `Main.java`.** `Main.java` is the earlier five-country demonstration and does not run the complete report suite.
+
+**Requirements**
+
+- Java Development Kit (JDK) 25.
+- Apache Maven 3.x.
+- Docker Desktop with Docker Compose.
+- IntelliJ IDEA (for the IDE method below).
+
+The project includes the MySQL World database setup in `db/` and the Docker configuration in `docker-compose.yml`.
+
+#### Option 1 — Run `App.java` in IntelliJ IDEA
+
+1. Open the repository in IntelliJ IDEA.
+2. Allow IntelliJ to import the Maven project and download its dependencies.
+3. Set the Project SDK to JDK 25.
+4. Open PowerShell in the repository root and start the MySQL database:
+
+```powershell
+$env:MYSQL_ROOT_PASSWORD = "your_password"
+docker compose up -d db
+```
+
+5. In IntelliJ, open **Run → Edit Configurations** and create or select an Application configuration for `com.napier.sem.App`.
+6. Set the following environment variables in that run configuration. Use the same password entered for `MYSQL_ROOT_PASSWORD`:
+
+```text
+DB_HOST=localhost
+DB_PORT=33061
+DB_USER=root
+DB_PASSWORD=your_password
+```
+
+7. Open `src/main/java/com/napier/sem/App.java` and click the green **Run** button.
+
+The application should connect to the World database and display the available report sections in the IntelliJ Run console.
+
+#### Option 2 — Build and run the packaged JAR
+
+Run these commands from the repository root in Windows PowerShell. The database password is set before starting MySQL. `DB_PASSWORD` is set after Maven packaging so the normal Maven build does not unintentionally enable the optional database integration tests.
+
+```powershell
+$env:MYSQL_ROOT_PASSWORD = "your_password"
+docker compose up -d db
+
+mvn -B clean package
+
+$env:DB_HOST = "localhost"
+$env:DB_PORT = "33061"
+$env:DB_USER = "root"
+$env:DB_PASSWORD = $env:MYSQL_ROOT_PASSWORD
+
+java -jar target/DevOps_Group_11-1.0-SNAPSHOT.jar
+```
+
+The Maven Shade configuration packages `com.napier.sem.App` as the JAR entry point.
+
+#### Option 3 — Build and run with Docker
+
+Run these commands from the repository root. The Maven package step must run first because the Dockerfile copies the packaged JAR from `target/`.
+
+```powershell
+$env:MYSQL_ROOT_PASSWORD = "your_password"
+
+mvn -B clean package
+docker compose build app
+docker compose up -d db
+docker compose run --rm app
+```
+
+The Docker application container uses the `db` service as its database host and receives the password from `MYSQL_ROOT_PASSWORD`.
+
+To stop the database and other Compose services:
+
+```powershell
+docker compose down
+```
+
+**Expected output**
+
+A successful run should show:
+
+- `Successfully connected to World database!`
+- The available report headings, including the Issue identifiers.
+- `AVAILABLE REPORTS COMPLETED`
+
+The full application is expected to execute 32 report sections when the complete World database schema and all report classes are present.
+
+**Database password:** Replace `your_password` with a password of your choice. Use the same password for the MySQL container and the Java application. Do not commit real passwords or credentials to GitHub.
 
 ## 4. Results and Outcomes
 
@@ -200,7 +296,19 @@ All 32 report implementations are merged into `develop`, and all 32 report secti
 | 40840490 | 17% | 16.67% |
 | **Total** | **100%** | **100%** |
 
-Code Review 1 percentages are retained from the first review. Code Review 2 percentages were agreed by all six team members and total 100%.
+Code Review 1 percentages are retained from the first review. For Code Review 2, the Product Owner (Hein Htoo Naing) and Scrum Master (Kaung Myat Lwin) agreed 16.66% each. The four developers (Htoo Aung Lin, Nyan Lin Htet, Dana Aung and Thet Aung Hein) agreed 16.67% each. All six members confirmed the allocation, which totals 100%.
+
+The role-based agreement is also summarised below:
+
+| Role | Member | Code Review 2 |
+|---|---|---:|
+| Product Owner | Hein Htoo Naing | 16.66% |
+| Scrum Master | Kaung Myat Lwin | 16.66% |
+| Developer 1 | Htoo Aung Lin | 16.67% |
+| Developer 2 | Nyan Lin Htet | 16.67% |
+| Developer 3 | Dana Aung | 16.67% |
+| Developer 4 | Thet Aung Hein | 16.67% |
+| **Total** | **Six members** | **100%** |
 
 ## 9. Automated Test Coverage (JaCoCo)
 
@@ -310,4 +418,38 @@ PR #99 separately enabled master coverage workflow execution. It is a CI configu
 
 ## 11. Final Evidence and Release Readiness
 
-The [final evidence index](docs/final-evidence/README.md) records the combined development verification, screenshots, full deployment log and remaining release checks. Code Review 2 contribution percentages remain pending team agreement. The final Kanban snapshot and master verification must be captured after the remaining documentation/release steps; the existing historical evidence is retained.
+The [final evidence index](docs/final-evidence/README.md) records the combined development verification, screenshots, full deployment log and limitations for the 28 November application baseline. PR #102 merged the final development evidence updates, and PR #104 corrected the contribution-agreement status wording.
+
+All six members have agreed on the Code Review 2 contribution allocation, which totals 100%. The agreed percentages are recorded in [Section 8](#8-individual-contribution-percentages), with supporting proposal and approval screenshots in [Team Collaboration Evidence](docs/team-evidence/README.md).
+
+The final Kanban board screenshot has been captured. Discord meeting and technical problem-solving screenshots are documented in the [Team Collaboration Evidence](docs/team-evidence/README.md).
+
+As checked on 1 December 2026, the combined application is verified on `develop`, but the `release` and `master` branches have not yet received that combined baseline. The develop-to-release PR, release verification, release-to-master PR and measured master coverage remain outstanding. The project should not be described as finally released until those steps are completed.
+
+## 12. Team Collaboration Evidence
+
+The team used Discord and shared technical discussions to coordinate development, investigate errors and agree on project decisions. The screenshots below provide supplementary evidence of collaboration. They are not intended to represent a complete transcript of every team discussion.
+
+### 12.1 Discord Online Meeting
+
+The following screenshot records Group 11 members participating in a Discord voice-channel meeting.
+
+- [Discord voice meeting participants](docs/team-evidence/01-discord-meetings/discord-voice-meeting-participants.png)
+
+### 12.2 Technical Problem-Solving Discussions
+
+These screenshots record technical issues shared with the team during development and troubleshooting.
+
+- [Maven compilation error discussion](docs/team-evidence/02-problem-solving/maven-compilation-error-discussion.png)
+- [Top N capital cities test failure discussion](docs/team-evidence/02-problem-solving/top-n-capital-cities-test-failure.png)
+
+### 12.3 Code Review 2 Contribution Agreement
+
+The following screenshots show the proposed contribution percentages and the team's subsequent agreement.
+
+- [Contribution percentages proposal](docs/team-evidence/03-contribution-agreement/Contribution-percentages-proposal.png)
+- [Contribution percentages team approval](docs/team-evidence/03-contribution-agreement/contribution-percentages-team-approval.png)
+
+All six members agreed to the final allocation shown in Section 8. The two 16.66% allocations and four 16.67% allocations total 100%.
+
+Further descriptions and evidence details are provided in the [team-evidence index](docs/team-evidence/README.md).
